@@ -7,7 +7,7 @@ data:
     services:
       identity: "http://identity:8080"
       auth: "http://auth:8080"
-      music_catalog: "http://music-catalog:8080"
+      catalog: "http://catalog:8080"
       social: "http://social:8080"
 
     auth:
@@ -35,7 +35,7 @@ spec:
         - sh
         - -c
         - |
-          for dependency in identity:8080 auth:8080 music-catalog:8080 social:8080; do
+          for dependency in identity:8080 auth:8080 catalog:8080 social:8080; do
             until nc -z ${dependency%:*} ${dependency#*:}; do
               echo "Waiting for ${dependency}..."
               sleep 2

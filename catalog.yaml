@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: music-catalog
+  name: catalog
 data:
   config.local.toml: |
     [postgres]
@@ -9,7 +9,7 @@ data:
     port = 5432
     user = "postgres"
     password = "postgres123"
-    database = "music_db"
+    database = "catalog_db"
 
     [rustfs]
     access_key = "rustfsadmin"
@@ -28,16 +28,16 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: music-catalog
+  name: catalog
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: music-catalog
+      app: catalog
   template:
     metadata:
       labels:
-        app: music-catalog
+        app: catalog
     spec:
       initContainers:
       - name: wait-for-dependencies
@@ -53,8 +53,8 @@ spec:
             done
           done
       containers:
-      - name: music-catalog-container
-        image: graphophone-music-catalog:1.0
+      - name: catalog-container
+        image: graphophone-catalog:1.0
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080
@@ -70,15 +70,15 @@ spec:
       volumes:
       - name: config-volume
         configMap:
-          name: music-catalog
+          name: catalog
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: music-catalog
+  name: catalog
 spec:
   selector:
-    app: music-catalog
+    app: catalog
   ports:
   - port: 8080
     targetPort: 8080

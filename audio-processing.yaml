@@ -12,8 +12,8 @@ data:
     raw_audio_bucket = "raw-audio"
     hls_audio_bucket = "hls-audio"
 
-    [music_catalog]
-    addr = "http://music-catalog:8080"
+    [catalog]
+    addr = "http://catalog:8080"
 
     [rabbitmq]
     addr = "amqp://admin:secure_password@rabbitmq:5672"
@@ -40,7 +40,7 @@ spec:
         - sh
         - -c
         - |
-          for dependency in rustfs:9000 music-catalog:8080 rabbitmq:5672; do
+          for dependency in rustfs:9000 catalog:8080 rabbitmq:5672; do
             until nc -z ${dependency%:*} ${dependency#*:}; do
               echo "Waiting for ${dependency}..."
               sleep 2
