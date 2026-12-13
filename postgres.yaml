@@ -225,7 +225,7 @@ spec:
       hostIPC: false
       containers:
         - name: postgresql
-          image: registry-1.docker.io/bitnami/postgresql:latest
+          image: registry-1.docker.io/bitnami/postgresql@sha256:e19e264c3370e9c8bd87ce0421077b25b3c62b0b6fadf98b01c18cdb9252e0da
           imagePullPolicy: "IfNotPresent"
           securityContext:
             allowPrivilegeEscalation: false

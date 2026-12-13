@@ -31,7 +31,7 @@ spec:
     spec:
       containers:
       - name: rabbitmq
-        image: rabbitmq:management
+        image: rabbitmq@sha256:c200fd496482cda18c412be4e6f244830e1e75949b8cf5f0e887cea9ea456109
         env:
         - name: RABBITMQ_DEFAULT_USER
           value: "admin"

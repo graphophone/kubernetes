@@ -11,6 +11,7 @@ data:
       social: "http://social:8080"
 
     auth:
+      jwt_secret: "my jwt secret"
       access_token_expiration_time: 15min
       refresh_token_expiration_time: 168h
 ---

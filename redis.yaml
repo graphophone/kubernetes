@@ -378,7 +378,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: redis
-          image: registry-1.docker.io/bitnami/redis:latest
+          image: registry-1.docker.io/bitnami/redis@sha256:e153201276f043fefa579941a7b5ffa2ee4c67e23bc1ad34b43374d14a36d4cb
           imagePullPolicy: "IfNotPresent"
           securityContext:
             allowPrivilegeEscalation: false
