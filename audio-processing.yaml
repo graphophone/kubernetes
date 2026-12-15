@@ -40,7 +40,7 @@ spec:
         - sh
         - -c
         - |
-          for dependency in rustfs:9000 catalog:8080 rabbitmq:5672; do
+          for dependency in rustfs:9000 rabbitmq:5672; do
             until nc -z ${dependency%:*} ${dependency#*:}; do
               echo "Waiting for ${dependency}..."
               sleep 2

@@ -47,6 +47,10 @@ spec:
             port: 8080
           initialDelaySeconds: 15
           periodSeconds: 30
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          periodSeconds: 5
         volumeMounts:
         - name: config-volume
           mountPath: /config/config.local.yaml
@@ -61,6 +65,19 @@ kind: Service
 metadata:
   name: social
 spec:
+  selector:
+    app: social
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: social-headless
+spec:
+  clusterIP: None
   selector:
     app: social
   ports:

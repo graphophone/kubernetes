@@ -85,14 +85,18 @@ spec:
       accessModes: [ "ReadWriteOnce" ]
       resources:
         requests:
-          storage: 10Gi
+          storage: 30Gi
   - metadata:
       name: rustfs-logs
     spec:
       accessModes: [ "ReadWriteOnce" ]
       resources:
-        requests:
-          storage: 2Gi
+          requests:
+            cpu: 500m
+            memory: 1Gi
+          limits:
+            cpu: "1"
+            memory: 2Gi
 ---
 apiVersion: batch/v1
 kind: Job

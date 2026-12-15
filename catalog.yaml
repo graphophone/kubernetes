@@ -63,6 +63,10 @@ spec:
             port: 8080
           initialDelaySeconds: 15
           periodSeconds: 30
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          periodSeconds: 5
         volumeMounts:
         - name: config-volume
           mountPath: /config/config.local.toml
@@ -77,6 +81,19 @@ kind: Service
 metadata:
   name: catalog
 spec:
+  selector:
+    app: catalog
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog-headless
+spec:
+  clusterIP: None
   selector:
     app: catalog
   ports:
