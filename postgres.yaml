@@ -100,7 +100,8 @@ data:
   init_dbs.sql: |
     CREATE DATABASE identity_db;
     CREATE DATABASE catalog_db;
-    CREATE DATABASE social_db
+    CREATE DATABASE social_db;
+    CREATE DATABASE notifications_db;
 
 ---
 # Source: postgresql/templates/primary/svc-headless.yaml

@@ -9,6 +9,7 @@ data:
       auth: "http://auth-headless:8080"
       catalog: "http://catalog-headless:8080"
       social: "http://social-headless:8080"
+      notifications: "http://notifications-headless:8080"
 
     auth:
       jwt_secret: "my jwt secret"

@@ -73,6 +73,13 @@ spec:
           initialDelaySeconds: 10
           periodSeconds: 30
           timeoutSeconds: 10
+        resources:
+          requests:
+            cpu: 500m
+            memory: 1Gi
+          limits:
+            cpu: "1"
+            memory: 2Gi
         volumeMounts:
         - name: rustfs-data
           mountPath: /data
@@ -91,12 +98,8 @@ spec:
     spec:
       accessModes: [ "ReadWriteOnce" ]
       resources:
-          requests:
-            cpu: 500m
-            memory: 1Gi
-          limits:
-            cpu: "1"
-            memory: 2Gi
+        requests:
+          storage: 2Gi
 ---
 apiVersion: batch/v1
 kind: Job

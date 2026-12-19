@@ -1,0 +1,91 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: notifications
+data:
+  config.local.yaml: |
+    database:
+      host: postgres
+      port: 5432
+      username: postgres
+      password: postgres123
+      database: notifications_db
+    rabbitmq:
+      addr: amqp://admin:secure_password@rabbitmq:5672
+      notifications_queue: notifications
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notifications
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notifications
+  template:
+    metadata:
+      labels:
+        app: notifications
+    spec:
+      initContainers:
+      - name: wait-for-dependencies
+        image: busybox:1.36
+        command:
+        - sh
+        - -c
+        - |
+          for dependency in postgres:5432 rabbitmq:5672; do
+            until nc -z ${dependency%:*} ${dependency#*:}; do
+              echo "Waiting for ${dependency}..."
+              sleep 2
+            done
+          done
+      containers:
+      - name: notifications-container
+        image: graphophone-notifications:1.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        livenessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 30
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          periodSeconds: 5
+        volumeMounts:
+        - name: config-volume
+          mountPath: /config/config.local.yaml
+          subPath: config.local.yaml
+      volumes:
+      - name: config-volume
+        configMap:
+          name: notifications
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notifications
+spec:
+  selector:
+    app: notifications
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notifications-headless
+spec:
+  clusterIP: None
+  selector:
+    app: notifications
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP

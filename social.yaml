@@ -10,6 +10,9 @@ data:
       username: postgres
       password: postgres123
       database: social_db
+    rabbitmq:
+      addr: amqp://admin:secure_password@rabbitmq:5672
+      notifications_queue: notifications
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -32,9 +35,11 @@ spec:
         - sh
         - -c
         - |
-          until nc -z postgres 5432; do
-            echo "Waiting for postgres:5432..."
-            sleep 2
+          for dependency in postgres:5432 rabbitmq:5672; do
+            until nc -z ${dependency%:*} ${dependency#*:}; do
+              echo "Waiting for ${dependency}..."
+              sleep 2
+            done
           done
       containers:
       - name: social-container
