@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: social
+  name: follows
 data:
   config.local.yaml: |
     database:
@@ -9,7 +9,7 @@ data:
       port: 5432
       username: postgres
       password: postgres123
-      database: social_db
+      database: follows_db
     rabbitmq:
       addr: amqp://admin:secure_password@rabbitmq:5672
       notifications_queue: notifications
@@ -17,16 +17,16 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: social
+  name: follows
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: social
+      app: follows
   template:
     metadata:
       labels:
-        app: social
+        app: follows
     spec:
       initContainers:
       - name: wait-for-dependencies
@@ -42,8 +42,8 @@ spec:
             done
           done
       containers:
-      - name: social-container
-        image: graphophone-social:1.0
+      - name: follows-container
+        image: graphophone-follows:1.0
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080
@@ -63,15 +63,15 @@ spec:
       volumes:
       - name: config-volume
         configMap:
-          name: social
+          name: follows
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: social
+  name: follows
 spec:
   selector:
-    app: social
+    app: follows
   ports:
   - port: 8080
     targetPort: 8080
@@ -80,11 +80,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: social-headless
+  name: follows-headless
 spec:
   clusterIP: None
   selector:
-    app: social
+    app: follows
   ports:
   - port: 8080
     targetPort: 8080

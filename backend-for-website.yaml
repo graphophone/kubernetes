@@ -8,7 +8,8 @@ data:
       identity: "http://identity-headless:8080"
       auth: "http://auth-headless:8080"
       catalog: "http://catalog-headless:8080"
-      social: "http://social-headless:8080"
+      follows: "http://follows-headless:8080"
+      comments: "http://comments-headless:8080"
       notifications: "http://notifications-headless:8080"
 
     auth:
