@@ -5,7 +5,6 @@ metadata:
 spec:
   selector:
     app: rustfs
-  type: LoadBalancer
   ports:
   - name: api
     port: 9000

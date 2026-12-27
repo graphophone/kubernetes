@@ -5,8 +5,9 @@ metadata:
 data:
   .env: |
     API_INTERNAL_URL="http://backend-for-website:8080"
+    NEXT_PUBLIC_API_URL="/api"
     NEXT_PUBLIC_INTERNAL_ASSETS_URL="http://rustfs:9000"
-    NEXT_PUBLIC_EXTERNAL_ASSETS_URL="/assets"
+    NEXT_PUBLIC_EXTERNAL_ASSETS_URL=""
     NEXT_PUBLIC_ACCESS_TOKEN_EXPIRATION_SECONDS="900"
 ---
 apiVersion: apps/v1
@@ -61,7 +62,6 @@ kind: Service
 metadata:
   name: website
 spec:
-  type: LoadBalancer
   selector:
     app: website
   ports:

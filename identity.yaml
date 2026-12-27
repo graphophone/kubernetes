@@ -15,9 +15,13 @@ data:
     access_key = "rustfsadmin"
     secret_key = "rustfsadmin"
     endpoint_url="http://rustfs:9000"
-    deployed_url = "http://localhost:9000"
+    deployed_url = "https://localhost"
     region="eu-west-1"
     assets_bucket = "user-assets"
+
+    [[admins]]
+    email = "admin@mail.com"
+    password = "helloWorld$1"
 ---
 apiVersion: apps/v1
 kind: Deployment

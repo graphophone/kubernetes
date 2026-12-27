@@ -1,0 +1,77 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |
+    ports:
+      websecure:
+        transport:
+          respondingTimeouts:
+            readTimeout: 5m
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: get-user-id
+spec:
+  forwardAuth:
+    address: http://auth.default.svc.cluster.local:8081/user-id
+    authRequestHeaders:
+    - Cookie
+    authResponseHeaders:
+    - X-User-Id
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: can-listen
+spec:
+  forwardAuth:
+    address: http://catalog.default.svc.cluster.local:8081/can-listen
+    authRequestHeaders:
+    - X-User-Id
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: strip-api
+spec:
+  stripPrefix:
+    prefixes:
+    - /api
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: graphophone
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: PathPrefix(`/hls-audio`)
+    middlewares:
+    - name: get-user-id
+    - name: can-listen
+    services:
+    - name: rustfs
+      port: 9000
+  - kind: Rule
+    match: PathPrefix(`/raw-audio`) || PathPrefix(`/thumbnails`) || PathPrefix(`/user-assets`)
+    services:
+    - name: rustfs
+      port: 9000
+  - kind: Rule
+    match: PathPrefix(`/api`)
+    middlewares:
+    - name: strip-api
+    services:
+    - name: backend-for-website
+      port: 8080
+  - kind: Rule
+    match: PathPrefix(`/`)
+    services:
+    - name: website
+      port: 3000

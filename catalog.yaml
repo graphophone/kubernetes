@@ -15,7 +15,7 @@ data:
     access_key = "rustfsadmin"
     secret_key = "rustfsadmin"
     endpoint_url = "http://rustfs:9000"
-    deployed_url = "http://localhost:9000"
+    deployed_url = "https://localhost"
     region = "eu-west-1"
     thumbnail_bucket = "thumbnails"
     raw_audio_bucket = "raw-audio"
@@ -60,6 +60,7 @@ spec:
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080
+        - containerPort: 8081
         livenessProbe:
           tcpSocket:
             port: 8080
@@ -86,8 +87,13 @@ spec:
   selector:
     app: catalog
   ports:
-  - port: 8080
+  - name: grpc
+    port: 8080
     targetPort: 8080
+    protocol: TCP
+  - name: http
+    port: 8081
+    targetPort: 8081
     protocol: TCP
 ---
 apiVersion: v1

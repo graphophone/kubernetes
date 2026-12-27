@@ -46,6 +46,7 @@ spec:
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080
+        - containerPort: 8081
         livenessProbe:
           tcpSocket:
             port: 8080
@@ -72,8 +73,13 @@ spec:
   selector:
     app: auth
   ports:
-  - port: 8080
+  - name: grpc
+    port: 8080
     targetPort: 8080
+    protocol: TCP
+  - name: http
+    port: 8081
+    targetPort: 8081
     protocol: TCP
 ---
 apiVersion: v1
