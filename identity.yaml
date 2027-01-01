@@ -19,6 +19,11 @@ data:
     region="eu-west-1"
     assets_bucket = "user-assets"
 
+    [rabbitmq]
+    addr = "amqp://admin:secure_password@rabbitmq:5672"
+    deletions_exchange = "deletions"
+    deletions_queue = "identity_deletions"
+
     [[admins]]
     email = "admin@mail.com"
     password = "helloWorld$1"
@@ -44,7 +49,7 @@ spec:
         - sh
         - -c
         - |
-          for dependency in postgres:5432 rustfs:9000; do
+          for dependency in postgres:5432 rustfs:9000 rabbitmq:5672; do
             until nc -z ${dependency%:*} ${dependency#*:}; do
               echo "Waiting for ${dependency}..."
               sleep 2

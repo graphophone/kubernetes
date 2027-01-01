@@ -13,6 +13,8 @@ data:
     rabbitmq:
       addr: amqp://admin:secure_password@rabbitmq:5672
       notifications_queue: notifications
+      deletions_exchange: deletions
+      deletions_queue: comments_deletions
 ---
 apiVersion: apps/v1
 kind: Deployment
